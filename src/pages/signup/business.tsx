@@ -9,7 +9,7 @@ import styles from '@/styles/BusinessSignup.module.css';
 import { compressImage } from '@/lib/imageCompress';
 import supabase from '@/lib/supabase';
 
-const BUSINESS_TERMS_CONTENT = `(주)일톡에서 국세청 사업자등록정보 진위확인 및 상태조회 서비스를 통해 조회한 정보를 대조하기 위해 입력한 사업자등록증 정보를 수집 및 이용하는 것에 동의하며, 이에 필요한 일체의 권한을 (주)일톡에 위임합니다.`;
+const BUSINESS_TERMS_CONTENT = `(주)레디웍스에서 국세청 사업자등록정보 진위확인 및 상태조회 서비스를 통해 조회한 정보를 대조하기 위해 입력한 사업자등록증 정보를 수집 및 이용하는 것에 동의하며, 이에 필요한 일체의 권한을 (주)레디웍스에 위임합니다.`;
 
 const BusinessSignup = () => {
   const router = useRouter();

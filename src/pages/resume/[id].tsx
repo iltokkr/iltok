@@ -124,7 +124,7 @@ const ResumeDetailPage: React.FC = () => {
   return (
     <>
       <Head>
-        <title>{profile.korean_name}님의 이력서 - 일톡</title>
+        <title>{profile.korean_name}님의 이력서 - 레디웍스</title>
         <meta name="description" content={`${profile.korean_name}님의 구직 이력서`} />
       </Head>
       <Header />

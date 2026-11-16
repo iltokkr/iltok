@@ -86,7 +86,7 @@ const AdPopup: React.FC<AdPopupProps> = ({ onClose }) => {
             </div>
             <div className={styles.infoRow}>
               <span className={styles.infoLabel}>입금자명</span>
-              <span className={styles.infoValue}>주식회사 일톡</span>
+              <span className={styles.infoValue}>주식회사 레디웍스</span>
             </div>
             <div className={styles.infoRow}>
               <span className={styles.infoLabel}>등록절차</span>

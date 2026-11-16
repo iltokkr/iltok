@@ -28,7 +28,7 @@ const ResumePage: React.FC = () => {
     return (
       <>
         <Head>
-          <title>이력서 등록 - 일톡</title>
+          <title>이력서 등록 - 레디웍스</title>
         </Head>
         <Header />
         <div className={styles.loadingContainer}>
@@ -42,7 +42,7 @@ const ResumePage: React.FC = () => {
   return (
     <>
       <Head>
-        <title>이력서 등록 - 일톡</title>
+        <title>이력서 등록 - 레디웍스</title>
         <meta name="description" content="구직자 이력서를 등록하고 관리하세요" />
       </Head>
       <Header />

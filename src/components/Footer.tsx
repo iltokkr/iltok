@@ -32,7 +32,7 @@ const Footer: React.FC = () => {
           <div className={styles.content}>
             <div className={styles.companyInfo}>
               <div className={styles.infoRow}>
-                <p>(주)일톡</p>
+                <p>(주)레디웍스</p>
                 <div className={styles.divider}></div>
                 <p>대표: 김민혁</p>
               </div>
@@ -46,9 +46,9 @@ const Footer: React.FC = () => {
                 <div className={styles.infoRow}>
                   <p>통신판매업 신고번호 : 2023-성남분당A-1011호</p>
                 </div>
-                <p className={styles.infoRow}>경기도 성남시 분당구 판교역로 192번길 16, 806호</p>
+                <p className={styles.infoRow}>경기도 평택시 산단로16번길 12, 비동 916호(모곡동, 평택마제스트타워)</p>
               </div>
-              <p className={styles.infoRow}>copyright by 주식회사 일톡 All rights reserved.</p>
+              <p className={styles.infoRow}>copyright by 주식회사 레디웍스 All rights reserved.</p>
             </div>
           </div>
         )}
