@@ -898,6 +898,12 @@ const BoardPage: React.FC = () => {
           <MainCarousel
             images={[
               {
+                src: '/banner_partner.png',
+                mobileSrc: '/banner_partner_mo.webp',
+                // 신청은 워크포스에서 받는다. src 로 114114 유입을 구분한다
+                link: 'https://www.workforceops.kr/partner/request?src=114114kr'
+              },
+              {
                 src: '/banner_23030.png',
                 mobileSrc: '/banner_23030_mo.png',
                 action: 'navigate',
