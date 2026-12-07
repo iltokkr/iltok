@@ -180,13 +180,14 @@ const JobDetailPage: React.FC<PageProps> = ({ initialJobDetail, initialComments 
     const postId = Number(id);
     if (!Number.isFinite(postId)) return;
 
-    let logRowId: number | null = null;
+    let logged = false;
+    let sessionId: string | null = null;
     const startedAt = Date.now();
 
     const trackView = async () => {
       await supabase.rpc('increment_view_count', { post_id: postId });
 
-      let sessionId = localStorage.getItem('iltok_session_id');
+      sessionId = localStorage.getItem('iltok_session_id');
       if (!sessionId) {
         sessionId = `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
         localStorage.setItem('iltok_session_id', sessionId);
@@ -205,7 +206,9 @@ const JobDetailPage: React.FC<PageProps> = ({ initialJobDetail, initialComments 
 
       const { data: { user } } = await supabase.auth.getUser();
 
-      const { data: insertData } = await supabase
+      // .select('id')로 행을 돌려받으면 SELECT 정책(공고 주인만)에 걸려 일반 방문자는
+      // INSERT 자체가 거부된다. 돌려받지 않아야 모든 방문자의 조회가 기록된다.
+      const { error: insertError } = await supabase
         .from('jd_view_log')
         .insert({
           jd_id: postId,
@@ -214,20 +217,19 @@ const JobDetailPage: React.FC<PageProps> = ({ initialJobDetail, initialComments 
           referrer: referrer || null,
           source,
           user_agent: typeof navigator !== 'undefined' ? navigator.userAgent.slice(0, 500) : null,
-        })
-        .select('id')
-        .single();
+        });
 
-      logRowId = insertData?.id ?? null;
+      logged = !insertError;
     };
     trackView();
 
     let dwellSent = false;
     const updateDwell = () => {
-      if (logRowId == null || dwellSent) return;
+      if (!logged || !sessionId || dwellSent) return;
       dwellSent = true;
       const dwellMs = Date.now() - startedAt;
-      const url = `${process.env.NEXT_PUBLIC_SUPABASE_URL}/rest/v1/jd_view_log?id=eq.${logRowId}`;
+      // shortcut: 같은 세션이 같은 공고를 탭 두 개로 동시에 열면 둘 다 갱신됨, 체류시간 정밀도가 중요해지면 행 id를 받는 서버 라우트로
+      const url = `${process.env.NEXT_PUBLIC_SUPABASE_URL}/rest/v1/jd_view_log?session_id=eq.${encodeURIComponent(sessionId)}&jd_id=eq.${postId}&dwell_ms=is.null`;
       try {
         fetch(url, {
           method: 'PATCH',

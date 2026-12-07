@@ -901,13 +901,13 @@ const BoardPage: React.FC = () => {
                 src: '/banner_23030.png',
                 mobileSrc: '/banner_23030_mo.png',
                 action: 'navigate',
-                navigateTo: '/jd/23030'
+                navigateTo: '/jd/23030?from=banner'
               },
               {
                 src: '/banner_23185.png',
                 mobileSrc: '/banner_23185_mo.png',
                 action: 'navigate',
-                navigateTo: '/jd/23185'
+                navigateTo: '/jd/23185?from=banner'
               }
             ]}
           />
