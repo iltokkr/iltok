@@ -67,7 +67,9 @@ function MyApp({ Component, pageProps }: AppProps) {
           <meta name="apple-mobile-web-app-title" content="114114KR" />
           
           {/* 네이버 사이트 인증 */}
-          <meta name="naver-site-verification" content="2664c9542e7774437c1d026345f3ef09733c9ae5" />
+          {/* 같은 name 이라 key 없으면 next/head 가 하나만 남김. 옛 것은 이전 개발자 개인계정, 새 것은 회사계정 */}
+          <meta key="naver-verify-old" name="naver-site-verification" content="2664c9542e7774437c1d026345f3ef09733c9ae5" />
+          <meta key="naver-verify-company" name="naver-site-verification" content="8685bca8cf8afc5412525d90df37898e852ea28d" />
         
           <Script async src="https://www.googletagmanager.com/gtag/js?id=AW-16758883524" />
           <Script id="google-tag" strategy="afterInteractive">
