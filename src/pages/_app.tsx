@@ -37,6 +37,9 @@ function MyApp({ Component, pageProps }: AppProps) {
       if (url.startsWith('/jd/')) {
         window.scrollTo(0, 0);
       }
+      // 클라이언트 이동은 새로고침이 없어 네이버 애널리틱스가 자동 집계 못 함
+      const w = window as any;
+      if (w.wcs && w.wcs_add) w.wcs_do();
     };
 
     router.events.on('routeChangeComplete', handleRouteChange);
