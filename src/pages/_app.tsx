@@ -101,16 +101,17 @@ function MyApp({ Component, pageProps }: AppProps) {
           </Script>
 
           {/* 네이버 애널리틱스 */}
-          <Script src="//wcs.pstatic.net/wcslog.js" strategy="afterInteractive" />
-          <Script id="naver-analytics" strategy="afterInteractive">
-          {`
-            if(!wcs_add) var wcs_add = {};
-            wcs_add["wa"] = "918d49589fdd18";
-            if(window.wcs) {
-              wcs_do();
-            }
-          `}
-          </Script>
+          {/* 인라인 스크립트로 두면 wcslog.js 로드 전에 실행돼 wcs_do() 가 안 불림 → onLoad 에서 호출 */}
+          <Script
+            src="//wcs.pstatic.net/wcslog.js"
+            strategy="afterInteractive"
+            onLoad={() => {
+              const w = window as any;
+              if (!w.wcs_add) w.wcs_add = {};
+              w.wcs_add['wa'] = '918d49589fdd18';
+              if (w.wcs) w.wcs_do();
+            }}
+          />
 
           <Component {...pageProps} />
           <Toaster position="top-center" toastOptions={{ duration: 3000 }} />
