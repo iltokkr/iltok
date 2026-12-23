@@ -107,14 +107,7 @@ const Header: React.FC = () => {
         <div className={styles.layout}>
           <div className={styles.path}>
             <a className={styles.logoTxt} href="/board">
-              <span className={styles.logoChar} style={{ animationDelay: '0ms' }}>1</span>
-              <span className={styles.logoChar} style={{ animationDelay: '50ms' }}>1</span>
-              <span className={styles.logoChar} style={{ animationDelay: '100ms' }}>4</span>
-              <span className={styles.logoChar} style={{ animationDelay: '150ms' }}>1</span>
-              <span className={styles.logoChar} style={{ animationDelay: '200ms' }}>1</span>
-              <span className={styles.logoChar} style={{ animationDelay: '250ms' }}>4</span>
-              <span className={styles.logoSuffix}>KR</span>
-              <span className={styles.logoDomain}>.com</span>
+              <img className={styles.logoImg} src="/114114kr-logo.png" alt="114114KR" width={337} height={88} />
             </a>
             <span className={styles.tagline}>
               <span className={styles.taglineText}>외국인 특화 채용 플랫폼</span>
