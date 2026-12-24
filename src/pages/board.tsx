@@ -266,7 +266,7 @@ function WriteButton({ boardType }: { boardType: string }) {
   return (
     <button
       onClick={handleClick}
-      className={styles.writeButton}
+      className={`${styles.writeButton} ${boardType === '0' ? styles.writeButtonJobs : ''}`}
       aria-label="글쓰기"
     >
       <FiEdit3 />

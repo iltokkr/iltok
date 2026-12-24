@@ -215,17 +215,18 @@
 }
 
 @media (max-width: 768px) {
+  /* 지역과 분류를 한 줄로. 하위 분류만 다음 줄로 내려간다 */
   .filterWrapper {
+    flex-flow: row wrap;
+    align-items: center;
     padding: 10px 12px;
-    gap: 10px;
-  }
-
-  .regionSection {
-    gap: 6px;
+    gap: 8px;
+    background: none;
+    border: none;
   }
 
   .sectionLabel {
-    font-size: 10px;
+    display: none;
   }
 
   /* 지역: 한 줄로 나란히 */
@@ -237,12 +238,16 @@
 
   .regionDropdown {
     min-width: 0;
-    flex: 1 1 auto;
+  }
+
+  .regionTriggerText {
+    white-space: nowrap;
   }
 
   .regionTrigger {
     min-height: 36px;
-    padding: 0 12px;
+    padding: 0 10px;
+    gap: 5px;
     font-size: 13px;
   }
 
@@ -251,15 +256,18 @@
   }
 
   .regionPanel {
+    min-width: 130px;
     max-height: 220px;
   }
 
   /* 분류: 한 줄, 가로 스크롤 */
   .categorySection {
-    gap: 6px;
+    display: contents;
   }
 
   .categoryChips {
+    flex: 1 1 0;
+    min-width: 0;
     flex-wrap: nowrap;
     gap: 6px;
     overflow-x: auto;
@@ -280,6 +288,8 @@
   }
 
   .subCategoryChips {
+    flex: 1 1 100%;
+    min-width: 0;
     flex-wrap: nowrap;
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;

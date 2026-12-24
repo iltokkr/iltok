@@ -155,6 +155,11 @@
     height: 52px;
     font-size: 22px;
   }
+
+  /* 채용정보에서는 공고를 가리므로 숨긴다 (상단 '공고등록' 메뉴로 진입) */
+  .writeButtonJobs {
+    display: none;
+  }
 }
 
 .modalOverlay {

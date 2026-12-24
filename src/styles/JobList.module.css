@@ -61,9 +61,6 @@
     border-radius: 8px;
   }
 
-  .topArea .jobCard {
-    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08), 0 1px 2px rgba(15, 23, 42, 0.04);
-  }
   
   
   .time {
@@ -305,70 +302,101 @@
 }
 
 .jobCard {
-  display: flex;
-  flex-direction: column;
-  border-radius: 12px;
-  overflow: hidden;
-  border: 1px solid var(--color-border);
+  padding: 9px 16px;
+  white-space: normal;
 }
 
-.jobCardTop {
-  padding: 7px 12px;
-  background: #fff;
+.jobCardSalary {
   display: flex;
-  align-items: flex-start;
+  align-items: baseline;
   gap: 6px;
-  flex-wrap: nowrap;
+  line-height: 1.35;
 }
 
-.jobCardTop .partnerTag,
-.jobCardTop .urgentTag {
-  flex-shrink: 0;
+.jobCardSalaryType {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-gray-700);
+}
+
+.jobCardSalaryAmount {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--color-primary-dark);
+}
+
+.jobCardUrgent {
+  margin-left: auto;
+  font-size: 12px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-weight: 700;
+  color: #c2410c;
+  background: var(--color-warning-bg);
 }
 
 .jobCardTitle {
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--color-text);
+  margin: 0;
+  font-size: 15px;
+  font-weight: 500;
   line-height: 1.45;
+  color: var(--color-gray-800);
   display: -webkit-box;
-  -webkit-line-clamp: 2;
+  -webkit-line-clamp: 1;
   -webkit-box-orient: vertical;
   overflow: hidden;
-  word-break: break-word;
-  flex: 1;
-  min-width: 0;
+  word-break: break-all;
 }
 
-.jobCardBottom {
-  padding: 7px 12px;
-  background: var(--color-bg);
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px 10px;
-  font-size: 12px;
-  color: var(--color-text-secondary);
+.jobCardMetaRow {
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--color-gray-700);
 }
 
 .jobCardMeta {
-  display: inline-flex;
-  align-items: center;
+  display: inline-block;
 }
 
 .jobCardMeta:not(:last-child)::after {
   content: '·';
-  margin-left: 10px;
-  color: var(--color-text-muted);
-  font-weight: 600;
+  margin: 0 6px;
 }
 
-.jobCardBottom .salaryInfo {
-  display: inline;
+/* 프리미엄: 색 바탕 위 큰 흰 카드 */
+.topArea .jobCard {
+  padding: 13px 14px;
+  background: #fff;
+  border-radius: 12px;
 }
 
-.jobCardBottom .salaryType {
-  font-size: inherit;
+.topArea .jobCardSalaryAmount {
+  font-size: 20px;
+}
+
+.topArea .jobCardTitle {
+  margin-top: 3px;
+  -webkit-line-clamp: 2;
+}
+
+.topArea .jobCardMetaRow {
+  margin-top: 5px;
+}
+
+.generalHeader {
+  display: none;
+}
+
+[data-view-mode="card"] .generalHeader {
+  display: block;
+  padding: 18px 16px 8px;
+  font-size: 18px;
+  font-weight: bold;
+  color: var(--color-text);
 }
 
 /* 채용정보 리스트 헤더 (제목 + 리스트/카드 토글) */
@@ -481,12 +509,12 @@
 }
 
 [data-board-type="0"][data-view-mode="card"] .jobItem {
-  padding: 0 0 4px 0;
-  flex-wrap: wrap;
+  margin: 0;
+  padding: 0;
 }
 
-[data-board-type="0"][data-view-mode="card"] .jobItem:last-child {
-  padding-bottom: 0;
+[data-board-type="0"][data-view-mode="card"] .listWrap:not(.topArea) .jobItem {
+  border-bottom: 1px solid var(--color-border);
 }
 
 [data-board-type="0"][data-view-mode="list"] .jobItem {
@@ -502,6 +530,30 @@
 
 [data-board-type="0"][data-view-mode="list"] .listWrap.listText {
   gap: 2px;
+}
+
+[data-board-type="0"][data-view-mode="card"] .listWrap.listText {
+  padding: 0;
+  gap: 0;
+}
+
+[data-board-type="0"][data-view-mode="card"] .listWrap.topArea {
+  padding: 0 12px 12px;
+  gap: 8px;
+  background: var(--color-primary-light);
+  border: none;
+  border-radius: 0 0 8px 8px;
+  box-shadow: none;
+}
+
+[data-view-mode="card"] .listHeaderPremium {
+  padding: 14px 16px 10px;
+  background: var(--color-primary-light);
+  border-radius: 8px 8px 0 0;
+}
+
+[data-view-mode="card"] .listHeaderPremium::after {
+  display: none;
 }
 
 /* 모바일 대응 */
@@ -1179,7 +1231,28 @@
   }
 
   .listHeaderTitle {
-    font-size: 16px;
+    font-size: 17px;
+    white-space: nowrap;
+  }
+
+  .listHeaderLeft {
+    gap: 8px;
+    flex-wrap: nowrap;
+  }
+
+  /* 글자까지 넣으면 두 줄로 깨지므로 아이콘만 (이름은 aria-label) */
+  .viewToggleBtn {
+    min-width: 40px;
+    min-height: 36px;
+  }
+
+  .viewToggleBtn span {
+    display: none;
+  }
+
+  [data-view-mode="card"] .topArea,
+  [data-view-mode="card"] .listHeaderPremium {
+    border-radius: 0 !important;
   }
   
   .totalCountLabel {

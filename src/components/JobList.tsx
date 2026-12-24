@@ -1,4 +1,4 @@
-import React, { useState, useCallback, useEffect, useRef } from 'react';
+import React, { useState, useCallback, useEffect, useLayoutEffect, useRef } from 'react';
 import Link from 'next/link';
 import styles from '@/styles/JobList.module.css';
 import { parseISO, format, subHours } from 'date-fns';
@@ -25,6 +25,9 @@ const supabase = createClient(
   process.env.NEXT_PUBLIC_SUPABASE_URL!,
   process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
 )
+
+// SSR 에서는 layout effect 를 쓸 수 없어 경고가 나므로 브라우저에서만 사용한다.
+const useIsoLayoutEffect = typeof window !== 'undefined' ? useLayoutEffect : useEffect;
 
 interface Job {
   id: number;
@@ -98,11 +101,13 @@ const JobList: React.FC<JobListProps> = ({ jobs, adJobs, currentPage, totalPages
   const [hideResumeCta, setHideResumeCta] = useState(false);
 
   // 모바일 뷰 모드 (리스트: 많은 공고, 카드: 읽기 편함)
-  // 기본값은 리스트. 저장된 선택이 있으면 아래 useEffect 가 덮어쓴다.
+  // 저장된 선택이 없으면 모바일은 카드, PC는 리스트.
+  // 상세에서 돌아올 때 스크롤 복원보다 먼저 높이가 정해지도록 첫 페인트 전에 적용한다.
   const [mobileViewMode, setMobileViewMode] = useState<'list' | 'card'>('list');
-  useEffect(() => {
-    const saved = localStorage.getItem('jobListMobileView') as 'list' | 'card' | null;
+  useIsoLayoutEffect(() => {
+    const saved = localStorage.getItem('jobListMobileView');
     if (saved === 'list' || saved === 'card') setMobileViewMode(saved);
+    else if (window.matchMedia('(max-width: 768px)').matches) setMobileViewMode('card');
   }, []);
 
   const handleMobileViewChange = (mode: 'list' | 'card') => {
@@ -321,18 +326,6 @@ const JobList: React.FC<JobListProps> = ({ jobs, adJobs, currentPage, totalPages
     };
     
     return { type: job.salary_type, detail: formattedSalary, typeClass: getSalaryTypeClass(job.salary_type) };
-  };
-
-  const formatSalary = (job: Job) => {
-    const parts = getFormattedSalaryParts(job);
-    if (!parts) return null;
-    return (
-      <span className={styles.salaryInfo}>
-        <span className={`${styles.salaryType} ${parts.typeClass}`}>{parts.type}</span>
-        {' '}
-        <span className={styles.salaryDetail}>{parts.detail}</span>
-      </span>
-    );
   };
 
   // 근무시간 포맷 (09:00 → 9시)
@@ -616,7 +609,9 @@ const JobList: React.FC<JobListProps> = ({ jobs, adJobs, currentPage, totalPages
   const renderJobItem = (job: Job, isAd = false) => {
     const region = `${job['1depth_region']} ${job['2depth_region']}`.trim();
     const salaryParts = getFormattedSalaryParts(job);
-    const salary = formatSalary(job);
+    const postedDate = formatDate(job.updated_time);
+    const isPartner = boardType === '0' && job.is_ads === true;
+    const isUrgent = boardType === '0' && job.is_urgent;
     const workTime = formatWorkTime(job);
     // "무관"은 라벨 없이 값만 보이면 무엇에 대한 무관인지 알 수 없고,
     // 제한이 없다는 뜻이라 알릴 내용도 없다. 실제 제한("45세이하" 등)만 띄운다.
@@ -656,25 +651,29 @@ const JobList: React.FC<JobListProps> = ({ jobs, adJobs, currentPage, totalPages
             <span className={styles.salaryDetailCol}>{salaryParts.detail}</span>
           )}
         </div>
-        {/* 모바일용: 카드형 2줄 */}
+        {/* 카드 보기: 급여 → 제목 → 지역·시간·나이 */}
         <Link href={`/jd/${job.id}`} scroll={false} onClick={() => handlePostClick(job.id)} className={styles.jobCardLink}>
           <div className={styles.jobCard}>
-            <div className={styles.jobCardTop}>
-              {boardType === '0' && job.is_ads === true && (
-                <span className={styles.partnerTag}>제휴</span>
-              )}
-              {boardType === '0' && job.is_urgent && (
-                <span className={styles.urgentTag}>
-                  <img src="/icons/urgent-fire.png" alt="긴급" className={styles.urgentIcon} />
-                  긴급
-                </span>
-              )}
-              <span className={styles.jobCardTitle}>{job.title}</span>
-            </div>
-            <div className={styles.jobCardBottom}>
-              <span className={styles.jobCardMeta}>{formatDate(job.updated_time)}</span>
+            {(salaryParts || isUrgent) && (
+              <div className={styles.jobCardSalary}>
+                {salaryParts && (
+                  <>
+                    <span className={styles.jobCardSalaryType}>{salaryParts.type}</span>
+                    <strong className={styles.jobCardSalaryAmount}>
+                      {salaryParts.detail}{/[\d만천]$/.test(salaryParts.detail) ? '원' : ''}
+                    </strong>
+                  </>
+                )}
+                {isUrgent && <span className={styles.jobCardUrgent}>긴급</span>}
+              </div>
+            )}
+            <h3 className={styles.jobCardTitle}>
+              {isPartner && <span className={styles.partnerTag}>제휴</span>}
+              {job.title}
+            </h3>
+            <div className={styles.jobCardMetaRow}>
+              {postedDate !== format(new Date(), 'MM-dd') && <span className={styles.jobCardMeta}>{postedDate}</span>}
               {region && <span className={styles.jobCardMeta}>{region}</span>}
-              {salary && <span className={styles.jobCardMeta}>{salary}</span>}
               {workTime && <span className={styles.jobCardMeta}>{workTime}</span>}
               {ageLimit && <span className={styles.jobCardMeta}>{ageLimit}</span>}
             </div>
@@ -854,6 +853,9 @@ const JobList: React.FC<JobListProps> = ({ jobs, adJobs, currentPage, totalPages
           <ul className={`${styles.listWrap} ${styles.listText} ${styles.topArea}`}>
             {adJobs.map(job => renderJobItem(job, true))}
           </ul>
+        )}
+        {boardType === '0' && showAdJobs && adJobs.length > 0 && jobs.length > 0 && (
+          <h2 className={styles.generalHeader}>일반 채용정보</h2>
         )}
 
         <ul className={`${styles.listWrap} ${styles.listText} ${boardType === '4' ? styles.communityList : ''} ${boardType === '1' ? styles.jobSeekerList : ''}`}>
